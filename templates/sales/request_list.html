@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if user.is_staff %}Заявки на покупку{% else %}Мои заявки{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{% if user.is_staff %}Заявки на покупку{% else %}Мои заявки{% endif %}</h1>
+</div>
+
+<form method="get" class="filters filters--compact">
+  <div><label for="{{ filter_form.q.id_for_label }}">Поиск</label>{{ filter_form.q }}</div>
+  <div><label for="{{ filter_form.status.id_for_label }}">Статус</label>{{ filter_form.status }}</div>
+  <div class="filters__actions">
+    <button type="submit" class="btn btn--primary">Показать</button>
+    <a class="btn btn--secondary" href="{% url 'sales:request_list' %}">Сброс</a>
+  </div>
+</form>
+
+<div class="card card--flush table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>№</th><th>Дата</th><th>Автомобиль</th>
+        {% if user.is_staff %}<th>Покупатель</th>{% endif %}
+        <th>Менеджер</th><th>Статус</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pr in requests %}
+        <tr>
+          <td>{{ pr.pk }}</td>
+          <td class="nowrap">{{ pr.created_at|date:"d.m.Y H:i" }}</td>
+          <td><a href="{{ pr.car.get_absolute_url }}">{{ pr.car.manufacturer.name }} {{ pr.car.model }}</a></td>
+          {% if user.is_staff %}<td>{{ pr.customer.full_name }}</td>{% endif %}
+          <td>{{ pr.manager|default:"не назначен" }}</td>
+          <td><span class="badge badge--{{ pr.status }}">{{ pr.get_status_display }}</span></td>
+          <td class="actions">
+            <a class="btn btn--secondary btn--sm" href="{{ pr.get_absolute_url }}">Открыть</a>
+            {% if user.is_staff and pr.status != 'completed' %}
+              <a class="btn btn--primary btn--sm" href="{% url 'sales:request_process' pr.pk %}">Обработать</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="empty">Заявок нет.{% if not user.is_staff %} Выберите автомобиль в <a href="{% url 'catalog:car_list' %}">каталоге</a> и оставьте заявку.{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

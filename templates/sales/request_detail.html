@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка №{{ purchase_request.pk }}{% endblock %}
+
+{% block content %}
+{% with pr=purchase_request %}
+<p class="muted"><a href="{% url 'sales:request_list' %}">Заявки</a> / №{{ pr.pk }}</p>
+<div class="layout-detail">
+  <div class="card">
+    <div class="page-head">
+      <h1>Заявка №{{ pr.pk }}</h1>
+      <span class="badge badge--{{ pr.status }}">{{ pr.get_status_display }}</span>
+    </div>
+    <div class="mini-car">
+      <div class="car-media car-media--{{ pr.car.body_type }}">{% include 'includes/car_icon.html' %}</div>
+      <div>
+        <h3><a href="{{ pr.car.get_absolute_url }}">{{ pr.car.manufacturer.name }} {{ pr.car.model }}, {{ pr.car.year }}</a></h3>
+        <div class="price">{{ pr.car.price|floatformat:"0g" }} ₽</div>
+        <span class="badge badge--{{ pr.car.status }}">{{ pr.car.get_status_display }}</span>
+      </div>
+    </div>
+    <dl class="kv">
+      <dt>Покупатель</dt><dd>{{ pr.customer.full_name }}</dd>
+      {% if user.is_staff %}
+        <dt>Телефон</dt><dd>{{ pr.customer.phone|default:"-" }}</dd>
+        <dt>E-mail</dt><dd>{{ pr.customer.email|default:"-" }}</dd>
+      {% endif %}
+      <dt>Ответственный менеджер</dt><dd>{{ pr.manager|default:"не назначен" }}</dd>
+      <dt>Создана</dt><dd>{{ pr.created_at|date:"d.m.Y H:i" }}</dd>
+      <dt>Изменена</dt><dd>{{ pr.updated_at|date:"d.m.Y H:i" }}</dd>
+      <dt>Комментарий</dt><dd>{{ pr.comment|default:"-"|linebreaksbr }}</dd>
+      {% if pr.deal and user.is_staff %}
+        <dt>Сделка</dt><dd><a href="{{ pr.deal.get_absolute_url }}">{{ pr.deal.contract_number }}</a></dd>
+      {% endif %}
+    </dl>
+  </div>
+
+  <aside class="card actions-col">
+    <h2>Действия</h2>
+    {% if user.is_staff %}
+      {% if pr.status != 'completed' %}
+        <a class="btn btn--primary" href="{% url 'sales:request_process' pr.pk %}">Обработать заявку</a>
+      {% endif %}
+      {% if pr.can_make_deal %}
+        <a class="btn btn--primary" href="{% url 'sales:deal_create' pr.pk %}">Оформить сделку</a>
+      {% elif pr.status != 'completed' %}
+        <p class="muted">Сделку можно оформить после одобрения заявки.</p>
+      {% endif %}
+      {% if pr.status != 'completed' %}
+        <a class="btn btn--secondary" href="{% url 'sales:request_delete' pr.pk %}">Удалить заявку</a>
+      {% endif %}
+    {% elif pr.status == 'new' %}
+      <a class="btn btn--secondary" href="{% url 'sales:request_delete' pr.pk %}">Отменить заявку</a>
+    {% else %}
+      <p class="muted">Заявка обрабатывается менеджером. Изменить её можно, связавшись с автосалоном.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endwith %}
+{% endblock %}

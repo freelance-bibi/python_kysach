@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% comment %}Форма действия покупателя над автомобилем: заявка на покупку или тест-драйв.{% endcomment %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>{{ title }}</h1></div>
+<form method="post" class="card form" novalidate>
+  {% csrf_token %}
+  <div class="mini-car">
+    <div class="car-media car-media--{{ car.body_type }}">{% include 'includes/car_icon.html' %}</div>
+    <div>
+      <h3>{{ car.manufacturer.name }} {{ car.model }}, {{ car.year }}</h3>
+      <div class="price">{{ car.price|floatformat:"0g" }} ₽</div>
+      <span class="badge badge--{{ car.status }}">{{ car.get_status_display }}</span>
+    </div>
+  </div>
+  {% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+  {% include 'includes/form_fields.html' %}
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary">{{ submit_label }}</button>
+    <a class="btn btn--secondary" href="{{ car.get_absolute_url }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% if form.non_field_errors %}
+  <div class="alert alert--error">
+    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+  </div>
+{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+<div class="fields">
+  {% for field in form.visible_fields %}
+    <div class="field{% if field.errors %} field--error{% endif %}{% if field.field.widget.input_type == 'checkbox' %} field--checks{% endif %}{% if field.widget_type == 'textarea' %} field--textarea{% endif %}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</label>
+      {{ field }}
+      {% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}
+      {% for error in field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+</div>

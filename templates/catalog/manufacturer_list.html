@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Производители{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Производители</h1>
+  {% if user.is_staff %}
+    <a class="btn btn--primary" href="{% url 'catalog:manufacturer_create' %}">+ Добавить производителя</a>
+  {% endif %}
+</div>
+
+<form method="get" class="filters filters--compact">
+  <div><label for="q">Поиск по названию или стране</label><input id="q" type="text" name="q" value="{{ q }}" placeholder="Например: Япония"></div>
+  <div></div>
+  <div class="filters__actions">
+    <button type="submit" class="btn btn--primary">Найти</button>
+    <a class="btn btn--secondary" href="{% url 'catalog:manufacturer_list' %}">Сброс</a>
+  </div>
+</form>
+
+<div class="card card--flush table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Название</th><th>Страна</th><th>Год основания</th><th>Автомобилей</th>{% if user.is_staff %}<th></th>{% endif %}</tr>
+    </thead>
+    <tbody>
+      {% for manufacturer in manufacturers %}
+        <tr>
+          <td><a href="{{ manufacturer.get_absolute_url }}"><strong>{{ manufacturer.name }}</strong></a></td>
+          <td>{{ manufacturer.country }}</td>
+          <td>{{ manufacturer.founded_year|default:"-" }}</td>
+          <td>{{ manufacturer.car_count }}</td>
+          {% if user.is_staff %}
+            <td class="actions">
+              <a class="btn btn--secondary btn--sm" href="{% url 'catalog:manufacturer_update' manufacturer.pk %}">Изменить</a>
+              <a class="btn btn--secondary btn--sm" href="{% url 'catalog:manufacturer_delete' manufacturer.pk %}">Удалить</a>
+            </td>
+          {% endif %}
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty">Производители не найдены.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

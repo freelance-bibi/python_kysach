@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Сделка {{ deal.contract_number }}{% endblock %}
+
+{% block content %}
+<p class="muted"><a href="{% url 'sales:deal_list' %}">История продаж</a> / {{ deal.contract_number }}</p>
+<div class="layout-detail">
+  <div class="card">
+    <h1>Договор {{ deal.contract_number }}</h1>
+    <div class="mini-car">
+      <div class="car-media car-media--{{ deal.car.body_type }}">{% include 'includes/car_icon.html' %}</div>
+      <div>
+        <h3><a href="{{ deal.car.get_absolute_url }}">{{ deal.car.manufacturer.name }} {{ deal.car.model }}, {{ deal.car.year }}</a></h3>
+        <div class="muted">VIN {{ deal.car.vin }}</div>
+      </div>
+    </div>
+    <dl class="kv">
+      <dt>Дата сделки</dt><dd>{{ deal.deal_date|date:"d.m.Y" }}</dd>
+      <dt>Покупатель</dt><dd>{{ deal.customer.full_name }}{% if deal.customer.phone %}, {{ deal.customer.phone }}{% endif %}</dd>
+      <dt>Менеджер</dt><dd>{{ deal.manager }}</dd>
+      <dt>Способ оплаты</dt><dd>{{ deal.get_payment_method_display }}</dd>
+      <dt>Цена по прайсу</dt><dd>{{ deal.car.price|floatformat:"0g" }} ₽</dd>
+      <dt>Итоговая цена</dt><dd><strong>{{ deal.price|floatformat:"0g" }} ₽</strong></dd>
+      {% if deal.request %}<dt>Заявка</dt><dd><a href="{{ deal.request.get_absolute_url }}">№{{ deal.request.pk }}</a></dd>{% endif %}
+    </dl>
+  </div>
+  <aside class="card actions-col">
+    <h2>Действия</h2>
+    <a class="btn btn--primary" href="{% url 'sales:deal_update' deal.pk %}">Редактировать</a>
+    <a class="btn btn--secondary" href="{% url 'sales:deal_delete' deal.pk %}">Аннулировать сделку</a>
+  </aside>
+</div>
+{% endblock %}

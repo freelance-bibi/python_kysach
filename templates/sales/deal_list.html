@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}История продаж{% endblock %}
+
+{% block content %}
+<div class="page-head"><h1>История продаж</h1></div>
+
+<form method="get" class="filters filters--deals">
+  <div><label for="{{ filter_form.q.id_for_label }}">Поиск</label>{{ filter_form.q }}</div>
+  <div><label for="{{ filter_form.date_from.id_for_label }}">Дата с</label>{{ filter_form.date_from }}</div>
+  <div><label for="{{ filter_form.date_to.id_for_label }}">Дата по</label>{{ filter_form.date_to }}</div>
+  <div><label for="{{ filter_form.payment_method.id_for_label }}">Оплата</label>{{ filter_form.payment_method }}</div>
+  <div class="filters__actions">
+    <button type="submit" class="btn btn--primary">Показать</button>
+    <a class="btn btn--secondary" href="{% url 'sales:deal_list' %}">Сброс</a>
+  </div>
+</form>
+
+<div class="summary">
+  <div class="card"><div class="muted">Сделок за период</div><div class="summary__value">{{ totals.count }}</div></div>
+  <div class="card"><div class="muted">Сумма продаж</div><div class="summary__value">{{ totals.revenue|default:0|floatformat:"0g" }} ₽</div></div>
+</div>
+
+<div class="card card--flush table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Договор</th><th>Дата</th><th>Автомобиль</th><th>Покупатель</th><th>Менеджер</th><th>Оплата</th><th>Сумма, ₽</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for deal in deals %}
+        <tr>
+          <td class="nowrap"><a href="{{ deal.get_absolute_url }}"><strong>{{ deal.contract_number }}</strong></a></td>
+          <td class="nowrap">{{ deal.deal_date|date:"d.m.Y" }}</td>
+          <td>{{ deal.car.manufacturer.name }} {{ deal.car.model }}</td>
+          <td>{{ deal.customer.full_name }}</td>
+          <td>{{ deal.manager }}</td>
+          <td>{{ deal.get_payment_method_display }}</td>
+          <td class="nowrap">{{ deal.price|floatformat:"0g" }}</td>
+          <td class="actions"><a class="btn btn--secondary btn--sm" href="{{ deal.get_absolute_url }}">Открыть</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="empty">Сделок за выбранный период нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

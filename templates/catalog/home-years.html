@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Сортировка по году</h1>
+  <form method="get">
+    <select name="sort">
+      <option value="asc"  {% if sort == 'asc' %}selected{% endif %}>Сначала старые</option>
+      <option value="desc" {% if sort == 'desc' %}selected{% endif %}>Сначала новые</option>
+    </select>
+    <button>Сортировать</button>
+  </form>
+</div>
+
+<h2>Новые поступления по годам</h2>
+<div class="grid grid--cars">
+  {% for car in cars_years %}
+    {% include 'includes/car_card.html' %}
+  {% empty %}
+    <p>Каталог пока пуст.</p>
+  {% endfor %}
+</div>
+<p><a href="{% url 'catalog:car_list' %}">Перейти в каталог</a></p>
+{% endblock %}

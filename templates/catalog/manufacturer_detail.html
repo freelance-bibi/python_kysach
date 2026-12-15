@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ manufacturer.name }}{% endblock %}
+
+{% block content %}
+<p class="muted"><a href="{% url 'catalog:manufacturer_list' %}">Производители</a> / {{ manufacturer.name }}</p>
+<div class="page-head">
+  <h1>{{ manufacturer.name }}</h1>
+  {% if user.is_staff %}
+    <div class="form__actions">
+      <a class="btn btn--primary" href="{% url 'catalog:manufacturer_update' manufacturer.pk %}">Редактировать</a>
+      <a class="btn btn--secondary" href="{% url 'catalog:manufacturer_delete' manufacturer.pk %}">Удалить</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="card section">
+  <dl class="kv">
+    <dt>Страна</dt><dd>{{ manufacturer.country }}</dd>
+    <dt>Год основания</dt><dd>{{ manufacturer.founded_year|default:"-" }}</dd>
+    <dt>Автомобилей в каталоге</dt><dd>{{ cars|length }}</dd>
+  </dl>
+  {% if manufacturer.description %}<p style="margin-bottom:0">{{ manufacturer.description|linebreaksbr }}</p>{% endif %}
+</div>
+
+<h2>Автомобили {{ manufacturer.name }}</h2>
+<div class="grid grid--cars">
+  {% for car in cars %}
+    {% include 'includes/car_card.html' %}
+  {% empty %}
+    <div class="card empty">Автомобилей этого производителя пока нет.</div>
+  {% endfor %}
+</div>
+{% endblock %}

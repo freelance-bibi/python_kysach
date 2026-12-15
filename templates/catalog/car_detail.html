@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ car.manufacturer.name }} {{ car.model }}{% endblock %}
+
+{% block content %}
+<p class="muted"><a href="{% url 'catalog:car_list' %}">Каталог</a> / <a href="{{ car.manufacturer.get_absolute_url }}">{{ car.manufacturer.name }}</a> / {{ car.model }}</p>
+
+<div class="layout-detail">
+  <div class="grid">
+    <div class="car-media car-media--large car-media--{{ car.body_type }}">
+      <span class="car-media__brand">{{ car.manufacturer.name }}</span>
+      {% include 'includes/car_icon.html' %}
+      <span class="badge badge--{{ car.status }}">{{ car.get_status_display }}</span>
+    </div>
+
+    <div class="card">
+      <h2>Технические характеристики</h2>
+      <table class="specs">
+        <tr><th>Производитель</th><td><a href="{{ car.manufacturer.get_absolute_url }}">{{ car.manufacturer.name }}</a> ({{ car.manufacturer.country }})</td></tr>
+        <tr><th>Год выпуска</th><td>{{ car.year }}</td></tr>
+        <tr><th>Тип кузова</th><td>{{ car.get_body_type_display }}</td></tr>
+        <tr><th>Двигатель</th><td>{{ car.get_fuel_type_display }}{% if car.engine_volume %}, {{ car.engine_volume }} л{% endif %}, {{ car.power }} л.с.</td></tr>
+        <tr><th>Коробка передач</th><td>{{ car.get_transmission_display }}</td></tr>
+        <tr><th>Пробег</th><td>{% if car.mileage %}{{ car.mileage|floatformat:"0g" }} км{% else %}новый автомобиль{% endif %}</td></tr>
+        <tr><th>Цвет</th><td>{{ car.color }}</td></tr>
+        <tr><th>VIN</th><td>{{ car.vin }}</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Комплектация</h2>
+      <div class="chips">
+        {% for option in car.options.all %}
+          <span class="chip">{{ option.name }}</span>
+        {% empty %}
+          <span class="muted">Базовая комплектация.</span>
+        {% endfor %}
+      </div>
+      {% if car.description %}
+        <h2 style="margin-top:20px">Описание</h2>
+        <p>{{ car.description|linebreaksbr }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="card actions-col">
+    <h1>{{ car.manufacturer.name }} {{ car.model }}</h1>
+    <div class="price price--big">{{ car.price|floatformat:"0g" }} ₽</div>
+    <div><span class="badge badge--{{ car.status }}">{{ car.get_status_display }}</span></div>
+
+    {% if user.is_staff %}
+      <a class="btn btn--primary" href="{% url 'catalog:car_update' car.pk %}">Редактировать</a>
+      <a class="btn btn--secondary" href="{% url 'catalog:car_delete' car.pk %}">Удалить</a>
+      <a class="btn btn--secondary" href="{% url 'admin:catalog_car_change' car.pk %}">Открыть в админ-панели</a>
+    {% elif car.status == 'sold' %}
+      <p class="muted">Автомобиль продан. Посмотрите другие предложения в каталоге.</p>
+    {% elif user.is_authenticated %}
+      <a class="btn btn--primary" href="{% url 'sales:request_create' car.pk %}">Оставить заявку на покупку</a>
+      <a class="btn btn--secondary" href="{% url 'sales:testdrive_create' car.pk %}">Записаться на тест-драйв</a>
+    {% else %}
+      <p class="muted">Чтобы оставить заявку или записаться на тест-драйв, войдите в систему.</p>
+      <a class="btn btn--primary" href="{% url 'accounts:login' %}?next={{ request.path }}">Войти</a>
+      <a class="btn btn--secondary" href="{% url 'accounts:register' %}">Зарегистрироваться</a>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

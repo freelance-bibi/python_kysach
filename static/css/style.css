@@ -1,0 +1,723 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #222;
+  background: #f4f4f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #1a5fa8;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 15px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 25px 0 12px;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.main {
+  padding-top: 20px;
+  padding-bottom: 40px;
+  min-height: calc(100vh - 120px);
+}
+
+.muted {
+  color: #6b6b6b;
+}
+
+/* шапка */
+
+.header {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 17px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.nav a {
+  color: #dfe6ec;
+  padding: 6px 7px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.nav a.active {
+  color: #fff;
+  background: #3d5368;
+}
+
+.userbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.userbox form {
+  margin: 0;
+}
+
+.userbox__name {
+  color: #dfe6ec;
+  font-size: 14px;
+}
+
+/* кнопки */
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #1a5fa8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a5fa8;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn:hover {
+  background: #eef4fb;
+}
+
+.btn--primary {
+  background: #1a5fa8;
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #154d8a;
+}
+
+.btn--secondary {
+  border-color: #aaa;
+  color: #333;
+}
+
+.btn--secondary:hover {
+  background: #eee;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: #8fa1b3;
+  color: #fff;
+}
+
+.btn--ghost:hover {
+  background: #3d5368;
+}
+
+.btn--danger {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
+.btn--danger:hover {
+  background: #a93226;
+}
+
+.btn--sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.btn--block {
+  display: block;
+  width: 100%;
+}
+
+/* сообщения */
+
+.messages {
+  margin-bottom: 15px;
+}
+
+.alert {
+  padding: 10px 14px;
+  border: 1px solid;
+  margin-bottom: 8px;
+}
+
+.alert--success {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+  color: #1b5e20;
+}
+
+.alert--error {
+  background: #fdecea;
+  border-color: #f5b7b1;
+  color: #922b21;
+}
+
+.alert--warning {
+  background: #fff8e1;
+  border-color: #ffe082;
+  color: #7a5a00;
+}
+
+.alert--info {
+  background: #e8f1fb;
+  border-color: #b3cdee;
+  color: #1a4a80;
+}
+
+/* блоки */
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 18px;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 15px;
+}
+
+.grid--cars {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.layout-detail {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+/* главная */
+
+.hero {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 20px 25px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  margin: 0 0 12px;
+  max-width: 700px;
+}
+
+.hero__search {
+  display: flex;
+  gap: 8px;
+  max-width: 500px;
+  margin-bottom: 12px;
+}
+
+.hero__search input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.brands {
+  columns: 3;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.chips span {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px;
+  background: #eef1f4;
+  border: 1px solid #d5dbe1;
+  font-size: 13px;
+}
+
+/* карточка машины */
+
+.car-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #222;
+  text-decoration: none;
+}
+
+.car-card:hover {
+  border-color: #1a5fa8;
+}
+
+.car-card:hover h3 {
+  text-decoration: underline;
+}
+
+.car-media {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  color: #5d6d7e;
+}
+
+.car-media--large {
+  height: 240px;
+}
+
+.car-icon {
+  width: 60%;
+  max-width: 230px;
+}
+
+.car-media__brand {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.car-media .badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.car-card__body {
+  padding: 10px 12px 12px;
+}
+
+.car-card__body p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.price--big {
+  font-size: 26px;
+}
+
+/* статусы */
+
+.badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 12px;
+  background: #e5e5e5;
+  color: #444;
+  white-space: nowrap;
+}
+
+.badge--available,
+.badge--approved,
+.badge--done {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge--reserved,
+.badge--in_progress,
+.badge--planned {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.badge--sold,
+.badge--completed {
+  background: #d6e4f5;
+  color: #1c4672;
+}
+
+.badge--rejected,
+.badge--cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.badge--new {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+/* таблицы */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.table th {
+  background: #eef1f4;
+  font-size: 14px;
+}
+
+.table .actions {
+  white-space: nowrap;
+}
+
+.table .nowrap {
+  white-space: nowrap;
+}
+
+.card--flush {
+  padding: 0;
+}
+
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs th,
+.specs td {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.specs th {
+  color: #6b6b6b;
+  font-weight: normal;
+  width: 45%;
+}
+
+/* формы */
+
+.form {
+  max-width: 700px;
+}
+
+.form--wide {
+  max-width: none;
+}
+
+.form--wide .fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 15px;
+}
+
+.form--wide .field--checks,
+.form--wide .field--textarea {
+  grid-column: 1 / -1;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.field .req {
+  color: #c0392b;
+}
+
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.field textarea,
+.filters input,
+.filters select {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+.field input:not([type=checkbox]):not([type=radio]),
+.field select,
+.filters input,
+.filters select {
+  height: 36px;
+}
+
+.field--error input,
+.field--error select,
+.field--error textarea {
+  border-color: #c0392b;
+}
+
+.field .help {
+  display: block;
+  color: #6b6b6b;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.field .error,
+.errorlist {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.errorlist {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.field--checks > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 15px;
+}
+
+.field--checks > div label {
+  font-weight: normal;
+}
+
+.form__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* фильтры */
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1.3fr) repeat(2, .8fr) auto;
+  gap: 8px;
+  align-items: end;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.filters--compact {
+  grid-template-columns: 2fr 1fr auto;
+}
+
+.filters--deals {
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+
+.filters label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.filters__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tabs {
+  margin-bottom: 12px;
+}
+
+.tabs a {
+  display: inline-block;
+  margin-right: 12px;
+  padding-bottom: 2px;
+}
+
+.tabs a.active {
+  color: #222;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid #1a5fa8;
+}
+
+/* итоги продаж */
+
+.summary {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.summary .card {
+  padding: 10px 15px;
+  min-width: 200px;
+}
+
+.summary__value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #6b6b6b;
+}
+
+.actions-col {
+  display: grid;
+  gap: 8px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.kv dt {
+  color: #6b6b6b;
+}
+
+.kv dd {
+  margin: 0;
+}
+
+.confirm {
+  max-width: 540px;
+  margin: 30px auto;
+}
+
+.auth {
+  max-width: 420px;
+  margin: 20px auto;
+}
+
+.auth--wide {
+  max-width: 520px;
+}
+
+.mini-car {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.mini-car .car-media {
+  width: 130px;
+  height: 75px;
+  flex: none;
+}
+
+.mini-car .car-icon {
+  width: 80%;
+}
+
+.footer {
+  background: #2c3e50;
+  color: #b8c4ce;
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .layout-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .filters,
+  .filters--deals {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form--wide .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .kv {
+    grid-template-columns: 1fr;
+  }
+
+  .brands {
+    columns: 2;
+  }
+}
+
+.card > h2:first-child,
+.card > h3:first-child {
+  margin-top: 0;
+}

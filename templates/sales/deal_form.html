@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление сделки{% endblock %}
+
+{% block content %}
+{% with pr=purchase_request %}
+<div class="page-head"><h1>Оформление сделки по заявке №{{ pr.pk }}</h1></div>
+<form method="post" class="card form" novalidate>
+  {% csrf_token %}
+  <div class="mini-car">
+    <div class="car-media car-media--{{ pr.car.body_type }}">{% include 'includes/car_icon.html' %}</div>
+    <div>
+      <h3>{{ pr.car.manufacturer.name }} {{ pr.car.model }}, {{ pr.car.year }}</h3>
+      <div>Покупатель: <strong>{{ pr.customer.full_name }}</strong></div>
+      <div class="muted">Цена по прайсу: {{ pr.car.price|floatformat:"0g" }} ₽, VIN {{ pr.car.vin }}</div>
+    </div>
+  </div>
+  <p class="muted">После сохранения автомобиль станет проданным, а заявка завершённой.</p>
+  {% include 'includes/form_fields.html' %}
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary">Оформить сделку</button>
+    <a class="btn btn--secondary" href="{{ pr.get_absolute_url }}">Отмена</a>
+  </div>
+</form>
+{% endwith %}
+{% endblock %}

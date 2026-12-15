@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог автомобилей{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Каталог автомобилей</h1>
+  {% if user.is_staff %}
+    <a class="btn btn--primary" href="{% url 'catalog:car_create' %}">+ Добавить автомобиль</a>
+  {% endif %}
+</div>
+
+<form method="get" class="filters">
+  <div><label for="{{ filter_form.q.id_for_label }}">Поиск</label>{{ filter_form.q }}</div>
+  <div><label for="{{ filter_form.manufacturer.id_for_label }}">Производитель</label>{{ filter_form.manufacturer }}</div>
+  <div><label for="{{ filter_form.body_type.id_for_label }}">Кузов</label>{{ filter_form.body_type }}</div>
+  <div><label for="{{ filter_form.status.id_for_label }}">Статус</label>{{ filter_form.status }}</div>
+  <div><label for="{{ filter_form.price_min.id_for_label }}">Цена от</label>{{ filter_form.price_min }}</div>
+  <div><label for="{{ filter_form.price_max.id_for_label }}">Цена до</label>{{ filter_form.price_max }}</div>
+  <div class="filters__actions">
+    <button type="submit" class="btn btn--primary">Найти</button>
+    <a class="btn btn--secondary" href="{% url 'catalog:car_list' %}">Сброс</a>
+  </div>
+</form>
+{% if filter_form.errors %}
+  <div class="alert alert--error">{{ filter_form.non_field_errors|join:" " }}{% for field in filter_form %}{{ field.errors|join:" " }}{% endfor %}</div>
+{% endif %}
+
+<p class="muted">Найдено автомобилей: {{ cars|length }}</p>
+<div class="grid grid--cars">
+  {% for car in cars %}
+    {% include 'includes/car_card.html' %}
+  {% empty %}
+    <div class="card empty">По вашему запросу ничего не найдено. Попробуйте изменить условия поиска.</div>
+  {% endfor %}
+</div>
+{% endblock %}

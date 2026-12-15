@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Тест-драйвы{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{% if user.is_staff %}Записи на тест-драйв{% else %}Мои тест-драйвы{% endif %}</h1>
+</div>
+
+<div class="tabs">
+  <a href="{% url 'sales:testdrive_list' %}" {% if not current_status %}class="active"{% endif %}>Все</a>
+  {% for value, label in statuses %}
+    <a href="?status={{ value }}" {% if current_status == value %}class="active"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="card card--flush table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Дата и время</th><th>Автомобиль</th>
+        {% if user.is_staff %}<th>Покупатель</th>{% endif %}
+        <th>Менеджер</th><th>Статус</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for td in test_drives %}
+        <tr>
+          <td class="nowrap">{{ td.scheduled_at|date:"d.m.Y H:i" }}</td>
+          <td><a href="{{ td.car.get_absolute_url }}">{{ td.car.manufacturer.name }} {{ td.car.model }}</a></td>
+          {% if user.is_staff %}<td>{{ td.customer.full_name }}{% if td.customer.phone %}<br><small class="muted">{{ td.customer.phone }}</small>{% endif %}</td>{% endif %}
+          <td>{{ td.manager|default:"не назначен" }}</td>
+          <td><span class="badge badge--{{ td.status }}">{{ td.get_status_display }}</span></td>
+          <td class="actions">
+            {% if user.is_staff %}
+              <a class="btn btn--primary btn--sm" href="{% url 'sales:testdrive_update' td.pk %}">Изменить</a>
+              <a class="btn btn--secondary btn--sm" href="{% url 'sales:testdrive_delete' td.pk %}">Удалить</a>
+            {% elif td.status == 'planned' %}
+              <a class="btn btn--secondary btn--sm" href="{% url 'sales:testdrive_delete' td.pk %}">Отменить</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="empty">Записей нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

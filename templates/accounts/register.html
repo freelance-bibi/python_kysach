@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="card auth auth--wide">
+  <h1>Регистрация покупателя</h1>
+  <p class="muted">После регистрации вы сможете оставлять заявки на покупку и записываться на тест-драйвы.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn--primary btn--block">Зарегистрироваться</button>
+  </form>
+  <p class="muted">Уже есть учётная запись? <a href="{% url 'accounts:login' %}">Войдите</a>.</p>
+</div>
+{% endblock %}

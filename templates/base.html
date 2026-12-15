@@ -1,0 +1,57 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Главная{% endblock %} | Автосалон</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% with url_name=request.resolver_match.url_name %}
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="{% url 'catalog:home' %}">Автосалон</a>
+    <nav class="nav">
+      <a href="{% url 'catalog:car_list' %}" {% if url_name == 'car_list' %}class="active"{% endif %}>Автомобили</a>
+      <a href="{% url 'catalog:manufacturer_list' %}" {% if url_name == 'manufacturer_list' %}class="active"{% endif %}>Производители</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'sales:request_list' %}" {% if url_name == 'request_list' %}class="active"{% endif %}>{% if user.is_staff %}Заявки{% else %}Мои заявки{% endif %}</a>
+        <a href="{% url 'sales:testdrive_list' %}" {% if url_name == 'testdrive_list' %}class="active"{% endif %}>Тест-драйвы</a>
+        {% if user.is_staff %}
+          <a href="{% url 'sales:deal_list' %}" {% if url_name == 'deal_list' %}class="active"{% endif %}>История продаж</a>
+          <a href="{% url 'admin:index' %}">Админ-панель</a>
+        {% endif %}
+      {% endif %}
+    </nav>
+    <div class="userbox">
+      {% if user.is_authenticated %}
+        <span class="userbox__name">{{ user.get_full_name|default:user.username }}{% if user.is_staff %} (сотрудник){% endif %}</span>
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--ghost btn--sm">Выйти</button>
+        </form>
+      {% else %}
+        <a class="btn btn--ghost btn--sm" href="{% url 'accounts:login' %}">Войти</a>
+        <a class="btn btn--primary btn--sm" href="{% url 'accounts:register' %}">Регистрация</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endwith %}
+
+<main class="container main">
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">Автосалон, {% now "Y" %}</div>
+</footer>
+</body>
+</html>

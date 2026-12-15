@@ -1,0 +1,12 @@
+<a class="car-card" href="{{ car.get_absolute_url }}">
+  <div class="car-media car-media--{{ car.body_type }}">
+    <span class="car-media__brand">{{ car.manufacturer.name }}</span>
+    {% include 'includes/car_icon.html' %}
+    <span class="badge badge--{{ car.status }}">{{ car.get_status_display }}</span>
+  </div>
+  <div class="car-card__body">
+    <h3>{{ car.manufacturer.name }} {{ car.model }}</h3>
+    <p class="muted">{{ car.year }} г., {{ car.get_body_type_display|lower }}, {{ car.get_fuel_type_display|lower }}, {{ car.get_transmission_display|lower }}</p>
+    <div class="price">{{ car.price|floatformat:"0g" }} ₽</div>
+  </div>
+</a>

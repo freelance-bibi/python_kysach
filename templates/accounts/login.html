@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="card auth">
+  <h1>Вход в систему</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert--error">Неверный телефон (логин) или пароль.</div>
+    {% endif %}
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">Телефон или логин</label>
+      {{ form.username }}
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">Пароль</label>
+      {{ form.password }}
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn--primary btn--block">Войти</button>
+  </form>
+  <p class="muted">Нет учётной записи? <a href="{% url 'accounts:register' %}">Зарегистрируйтесь</a>.</p>
+</div>
+{% endblock %}

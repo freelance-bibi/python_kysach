@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Автосалон</h1>
+  <p>Здесь можно посмотреть автомобили, которые есть в салоне, записаться на тест-драйв и оставить заявку на покупку. После заявки с вами свяжется менеджер.</p>
+  <form class="hero__search" method="get" action="{% url 'catalog:car_list' %}">
+    <input type="text" name="q" placeholder="Поиск по марке или модели">
+    <button type="submit" class="btn btn--primary">Найти</button>
+  </form>
+  <p class="muted">В наличии {{ cars_available }} из {{ cars_total }} автомобилей. Тест-драйвы с 9:00 до 19:00.</p>
+</div>
+
+<h2>Новые поступления</h2>
+<div class="grid grid--cars">
+  {% for car in latest_cars %}
+    {% include 'includes/car_card.html' %}
+  {% empty %}
+    <p>Каталог пока пуст.</p>
+  {% endfor %}
+</div>
+<p><a href="{% url 'catalog:car_list' %}">Перейти в каталог</a></p>
+
+<h2>Производители</h2>
+<ul class="brands">
+  {% for manufacturer in manufacturers %}
+    <li><a href="{{ manufacturer.get_absolute_url }}">{{ manufacturer.name }}</a> ({{ manufacturer.car_count }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

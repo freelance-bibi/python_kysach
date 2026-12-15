@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% comment %}Общий шаблон подтверждения удаления записи.{% endcomment %}
+
+{% block title %}Подтверждение удаления{% endblock %}
+
+{% block content %}
+<div class="card confirm">
+  <h1>Подтверждение удаления</h1>
+  <p>Вы действительно хотите удалить запись <strong>«{{ object }}»</strong>?</p>
+  <p class="muted">Действие нельзя будет отменить.</p>
+  <form method="post" class="form__actions">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--danger">Да, удалить</button>
+    <a class="btn btn--secondary" href="{{ request.META.HTTP_REFERER|default:'/' }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}
